@@ -1,0 +1,16 @@
+{
+  "name": "puppy-filee-pet",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Windows 透明置顶 3D 软萌小狗桌面文件转换挂件（Electron + Three.js + Filee）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

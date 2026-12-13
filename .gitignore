@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build & portable release outputs (publish via GitHub Releases instead of git)
+release/
+dist/
+out/
+*.zip
+*.7z
+
+# Local Windows helper script & OS junk
+*.vbs
+*.lnk
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:;"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="pet-stage">
+    <!-- 3D Three.js 透明画布 -->
+    <canvas id="canvas"></canvas>
+
+    <!-- 互动时的轻量小气泡台词（不拦截鼠标点击） -->
+    <div id="pet-speech" class="pet-speech hidden" aria-live="polite"></div>
+
+    <!-- 拖入文件悬停提示光环 -->
+    <div id="drop-ring" aria-hidden="true">
+      <span class="drop-hint">松手投喂给小狗</span>
+    </div>
+
+    <!-- 格式选择浮层气泡 -->
+    <section
+      id="format-bubble"
+      class="hidden"
+      role="dialog"
+      aria-label="选择目标转换格式"
+    >
+      <header class="bubble-header">
+        <span id="bubble-filename" class="bubble-filename" title="">file.png</span>
+        <button id="bubble-close" class="bubble-close" type="button" aria-label="取消">×</button>
+      </header>
+
+      <div id="bubble-subtitle" class="bubble-subtitle">要帮它变成什么格式？</div>
+
+      <div id="format-grid" class="format-grid"></div>
+
+      <button id="format-more-btn" class="format-more-btn hidden" type="button">
+        展开更多格式
+      </button>
+
+      <div id="format-more-grid" class="format-grid format-more-grid hidden"></div>
+    </section>
+
+    <!-- 底部轻量状态 / 结果提示条（成功时可点击定位文件） -->
+    <button id="status-toast" class="status-toast hidden" type="button"></button>
+  </div>
+
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>
